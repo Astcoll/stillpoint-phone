@@ -1,8 +1,10 @@
-// Experimental receiver, not registered by the prototype page yet.
+// Each break reminder is a separate visible notification so later reminders
+// can alert again after an earlier banner is dismissed. iOS controls presentation.
 self.addEventListener('push', event => {
   const isTest = event.data?.text() === 'Stillpoint test reminder';
-  event.waitUntil(self.registration.showNotification('Stillpoint', {
-    body: isTest ? 'Test notification: your phone is connected to Stillpoint.' : 'Break time: put down your phone, look far away, or go outside.',
-    tag: isTest ? 'stillpoint-test' : 'stillpoint-break'
-  }));
+  const options = {
+    body: isTest ? 'Test notification: this device is connected to Stillpoint.' : 'Break time: put down your device, look far away, or go outside.'
+  };
+  if (isTest) options.tag = 'stillpoint-test';
+  event.waitUntil(self.registration.showNotification('Stillpoint', options));
 });
